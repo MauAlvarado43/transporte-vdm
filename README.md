@@ -11,7 +11,10 @@ bin/setup.sh          # dependencies
 bin/run.sh            # run on the connected phone or emulator
 bin/build.sh          # APK + app bundle in dist/, version bumped
 bin/build.sh apk      # APK only
+bin/release.sh        # bump the version and push; GitHub publishes the release
 ```
+
+Every new version pushed to `main` becomes a [GitHub release](../../releases) with the APK.
 
 On Windows, use the `.bat` files with the same names. Versioning and signing are described in
 [CLAUDE.md](CLAUDE.md).

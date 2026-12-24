@@ -1,12 +1,13 @@
 // Builds the Android app, bumps the version and copies the outputs to dist/.
 //
-// Usage: dart bin/scripts/build.dart [apk|bundle] [--minor|--major|--keep]
+// Usage: dart bin/scripts/build.dart [apk|bundle] [--minor|--major|--keep] [--version-only]
 //
 // Version (pubspec.yaml, "version: X.Y.Z+N"):
 //   - Every build bumps the patch and the build number: 1.0.3+4 -> 1.0.4+5.
 //   - --minor / --major bump that part and reset the lower ones.
 //   - --keep rebuilds the same version.
 //   - The first build (N = 0) keeps the version name and uses N = 1.
+//   - --version-only bumps the version and stops (used by bin/release.sh).
 // If the build fails, the previous version is restored.
 import 'dart:io';
 
@@ -53,6 +54,8 @@ Future<void> main(List<String> args) async {
 const appVersion = '$name';
 const appBuild = $build;
 ''');
+
+  if (args.contains('--version-only')) return;
 
   void restore() {
     pubspec.writeAsStringSync(pubspecBefore);
